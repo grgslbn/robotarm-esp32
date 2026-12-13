@@ -53,6 +53,13 @@ Run from the Mac mini with servo power on and no load:
 
 Home was 5.6 mm away from the first reading when the arm returned to it, mostly in Y.
 
+## Coordinates and reach
+From the firmware source (`uArmController.h` and `.cpp`, commit `c704efc`), not measured on this arm:
+- The origin is on the base's turning axis. X is sideways, Y is forwards, Z is up. The shoulder joint is at Z 107.45 mm, so Z 0 is roughly the bottom of the base.
+- The position is that of a point 25 mm in front of the wrist joint, not the tip of the attached tool.
+- The lower arm is 148.25 mm and the upper arm 160.2 mm. With the firmware's joint limits, the distance from the axis can be about 127 to 344 mm at Z 100, and 129 to 308 mm at Z 200. This ignores the arm's own calibration offsets.
+- `G0` only refuses a target with no solution at all. It accepts one that breaks the joint limits, so the control pages set their own limits: X -100 to 100, Y 130 to 200, Z 80 to 180.
+
 ## ESP32
 ESP32-D0WD-V3, revision 3.1, 4 MB flash. The bridge firmware is installed and starts; it joins the Wi-Fi network and serves the page at http://uarm.local. With no arm wired to it, a move returns "The arm did not answer", as intended. Reading the flash at 460800 baud failed with corrupt data; uploading with the Arduino default settings worked.
 

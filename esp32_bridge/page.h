@@ -14,7 +14,7 @@ button{font:inherit;padding:.8rem;margin:.3rem 0;width:100%}
 </style></head><body>
 <h1>uArm</h1>
 <label>Left / right (X) <span id="vx"></span><input id="x" type="range" min="-100" max="100" value="0"></label>
-<label>Reach (Y) <span id="vy"></span><input id="y" type="range" min="120" max="200" value="150"></label>
+<label>Reach (Y) <span id="vy"></span><input id="y" type="range" min="130" max="200" value="150"></label>
 <label>Height (Z) <span id="vz"></span><input id="z" type="range" min="80" max="180" value="150"></label>
 <button id="stop">Stop</button>
 <button id="home">Go to home position</button>

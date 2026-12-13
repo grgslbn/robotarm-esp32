@@ -16,7 +16,7 @@ from serial.tools import list_ports
 HTTP_PORT = 8765
 SPEED = 100  # mm/s; the firmware raises anything slower to this
 # Cautious limits in mm around the home position (0, 150, 150).
-LIMITS = {"x": (-100, 100), "y": (120, 200), "z": (80, 180)}
+LIMITS = {"x": (-100, 100), "y": (130, 200), "z": (80, 180)}
 HOME = {"x": 0, "y": 150, "z": 150}
 
 

@@ -12,7 +12,7 @@ const int ARM_TX = 17;  // to Arduino RX (pin 0)
 
 // Cautious limits in mm around the home position (0, 150, 150); keep page.h in step.
 const int X_MIN = -100, X_MAX = 100;
-const int Y_MIN = 120, Y_MAX = 200;
+const int Y_MIN = 130, Y_MAX = 200;
 const int Z_MIN = 80, Z_MAX = 180;
 const int SPEED = 100;  // mm/s; the firmware raises anything slower to this
 
