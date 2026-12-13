@@ -9,6 +9,8 @@ import time
 
 import pyuarm
 
+HOME = (0, 150, 150)  # where the firmware sends the arm at start-up, in mm
+
 
 def confirm(question):
     return input(question + " [y/N] ").strip().lower() == "y"
@@ -42,9 +44,11 @@ def main():
             return 1
 
         if args.move and confirm("Raise the arm 20 mm and lower it again?"):
-            for dz in (20, -20):
+            # Absolute moves: relative ones (G204) start from the measured position and drift.
+            x, y, z = HOME
+            for target in ((x, y, z + 20), HOME):
                 # The firmware raises any speed below 100 mm/s to 100.
-                print("move", dz, "accepted:", arm.set_position(z=dz, speed=100, relative=True, wait=True))
+                print("move to", target, "accepted:", arm.set_position(*target, speed=100, wait=True))
                 time.sleep(1)
                 print("position", arm.get_position())
         if args.pump and confirm("Run the pump for 2 seconds?"):

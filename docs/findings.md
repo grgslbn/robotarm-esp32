@@ -16,7 +16,7 @@
 | `P200` | servo angles, `B.. L.. R.. H..` | yes |
 | `P231` / `P233` | pump state / tip sensor | reply only |
 | `M210 F<Hz> T<s>` | buzzer | accepted |
-| `G0 X Y Z F<mm/s>` | absolute move | no |
+| `G0 X Y Z F<mm/s>` | absolute move | yes, repeatable but offset (see below) |
 | `G204 X Y Z F<mm/s>` | relative move | yes, drifts (see below) |
 | `M231 V1` / `M231 V0` | pump on / off | accepted and state changed, suction not checked |
 
@@ -37,5 +37,8 @@ Speeds from 1 to 99 mm/s are raised to 100. `F0` jumps straight to the target.
 
 The arm ended about 26 mm from where it started. `G204` adds its offset to the *measured* position, so each move builds on the previous error. Use absolute `G0` moves for anything repeatable. The positions come from the servos' own sensors, not an outside measurement.
 
+## Absolute moves (`G0`)
+Repeated `G0` moves to the same target landed within about 1.5 mm of each other, with a steady offset of 1 to 1.5 cm from the target. These are also the servos' own readings, and the individual values are not recorded here. Because the offset is steady, it could probably be corrected in software once it has been measured with a ruler.
+
 ## Not tested yet
-Absolute moves (`G0`), suction, the valve, lifting a load, and accuracy against a ruler.
+Suction, the valve, lifting a load, and accuracy against a ruler.

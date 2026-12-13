@@ -7,6 +7,7 @@ if [ ! -d vendor/pyuarm ]; then
   git -C vendor/pyuarm checkout -q 17dc08c
   git -C vendor/pyuarm apply "$PWD/patches/pyuarm-py313.patch"
 fi
-python3 -m venv .venv
+PYTHON=${PYTHON:-$(command -v python3.13 || command -v python3)}
+"$PYTHON" -m venv .venv
 .venv/bin/pip install -q setuptools pyserial ./vendor/pyuarm
 echo "Ready: .venv/bin/python smoke_test.py"
