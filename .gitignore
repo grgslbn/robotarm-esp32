@@ -1,0 +1,7 @@
+.venv/
+vendor/
+build/
+__pycache__/
+.DS_Store
+# raw dumps of the original board, kept locally
+*-backup-*.bin

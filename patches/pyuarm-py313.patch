@@ -1,0 +1,47 @@
+diff --git a/pyuarm/uarm.py b/pyuarm/uarm.py
+index e463d92..72775f6 100644
+--- a/pyuarm/uarm.py
++++ b/pyuarm/uarm.py
+@@ -138,8 +138,8 @@ class UArm(object):
+         self.port = get_port_property(self.port_name)
+         self.__receive_thread = threading.Thread(target=self.__receive_thread_process)
+         self.__send_thread = threading.Thread(target=self.__send_thread_process)
+-        self.__receive_thread.setDaemon(True)
+-        self.__send_thread.setDaemon(True)
++        self.__receive_thread.daemon = True
++        self.__send_thread.daemon = True
+         self.serial_id = 1
+         self.msg_buff = {}
+         self.__serial = serial.Serial(baudrate=115200, timeout=0.1)
+diff --git a/pyuarm/version.py b/pyuarm/version.py
+index 5c03c90..9c7d155 100644
+--- a/pyuarm/version.py
++++ b/pyuarm/version.py
+@@ -1,5 +1,10 @@
+ import re
+-from pkg_resources import parse_version
++
++
++def parse_version(version):
++    return [int(n) for n in re.findall(r'\d+', version)]
++
++
+ __version__ = '2.4.0.12'
+ support_versions = ['2.2']
+ 
+diff --git a/setup.py b/setup.py
+index e87ec0f..b9e6e17 100644
+--- a/setup.py
++++ b/setup.py
+@@ -1,10 +1,9 @@
+-from distutils.util import convert_path
+ from setuptools import setup, find_packages
+ # import platform
+ 
+ # Get Version from version.py file
+ main_ns = {}
+-ver_path = convert_path('pyuarm/version.py')
++ver_path = 'pyuarm/version.py'
+ with open(ver_path) as ver_file:
+         exec(ver_file.read(), main_ns)
+ version = main_ns['__version__']
