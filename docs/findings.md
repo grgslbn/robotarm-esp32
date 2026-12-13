@@ -53,7 +53,7 @@ Run from the Mac mini with servo power on and no load:
 Home was 5.6 mm away from the first reading when the arm returned to it, mostly in Y.
 
 ## ESP32
-ESP32-D0WD-V3, revision 3.1, 4 MB flash. The bridge firmware is installed and starts; without Wi-Fi details it reports opening its own `uArm` network. The page has not been opened from the ESP32 yet. Reading the flash at 460800 baud failed with corrupt data; uploading with the Arduino default settings worked.
+ESP32-D0WD-V3, revision 3.1, 4 MB flash. The bridge firmware is installed and starts; it joins the Wi-Fi network and serves the page at http://uarm.local. With no arm wired to it, a move returns "The arm did not answer", as intended. Reading the flash at 460800 baud failed with corrupt data; uploading with the Arduino default settings worked.
 
 ## Not tested yet
 Suction, the valve, lifting a load, and accuracy against a ruler.
