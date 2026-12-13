@@ -1,0 +1,22 @@
+# ESP32 Wi-Fi bridge
+
+The ESP32 (AZ-Delivery DevKit, ESP32-WROOM-32, CP2102) serves a web page and passes commands to the arm's own controller. It compiles, but has not been tested with the arm yet.
+
+## Wiring
+Disconnect all power first.
+
+| ESP32 pin | Arm controller | Note |
+|---|---|---|
+| GND | GND | required |
+| 16 (receives) | TX, pin 1 | 5 V signal: **must** go through a level shifter or divider |
+| 17 (sends) | RX, pin 0 | through the same level shifter if you have one |
+
+- Use a two-channel 3.3 V / 5 V level shifter if possible. The board's USB chip may hold RX near 5 V, so the shifter protects pin 17 as well.
+- A divider for pin 16: 1 kΩ from arm TX to pin 16, and 2 kΩ from pin 16 to GND. This does not protect pin 17.
+- Power the ESP32 from its own USB cable, not from the arm.
+- Unplug the arm's USB cable while the ESP32 is connected: both use the same two pins.
+
+## Build and flash
+Copy `secrets.example.h` to `secrets.h` and fill it in. In the Arduino IDE, open `esp32_bridge.ino`, choose the board "ESP32 Dev Module", and upload. The address is printed on the serial monitor at 115200 baud. It is usually http://uarm.local.
+
+Anyone on the same Wi-Fi network can control the arm. Do not expose it to the internet.

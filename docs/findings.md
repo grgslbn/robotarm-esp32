@@ -25,6 +25,8 @@ Speeds from 1 to 99 mm/s are raised to 100. `F0` jumps straight to the target.
 ## Watch out
 - Opening the USB port resets the board, and the firmware then moves the arm to (0, 150, 150).
 - A 5 V, 2 A supply got through the test below without a board restart, with no load. The original adapter is 6 V, 1.5 A. Forum posts reportedly call for 5 V at 3 A or more; this has not been checked against an official document.
+- On the Mac mini (macOS 26.3) the port was listed, but every attempt to configure it failed with "Invalid argument", at every baud rate. Cause not known yet.
+- The pump is probably not wired up (Georges, 13 December), so the accepted pump commands say nothing about the pump itself.
 - With the servos unpowered, all angles read 0, so the reported position means nothing.
 - `arduino-cli` hung while reading `~/Documents/Arduino`. Setting `ARDUINO_DIRECTORIES_USER` to another folder avoided it.
 

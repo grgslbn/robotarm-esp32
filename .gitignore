@@ -5,3 +5,5 @@ __pycache__/
 .DS_Store
 # raw dumps of the original board, kept locally
 *-backup-*.bin
+# Wi-Fi password
+secrets.h
