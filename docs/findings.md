@@ -25,7 +25,7 @@ Speeds from 1 to 99 mm/s are raised to 100. `F0` jumps straight to the target.
 ## Watch out
 - Opening the USB port resets the board, and the firmware then moves the arm to (0, 150, 150).
 - A 5 V, 2 A supply got through the test below without a board restart, with no load. The original adapter is 6 V, 1.5 A. Forum posts reportedly call for 5 V at 3 A or more; this has not been checked against an official document.
-- On the Mac mini (macOS 26.3) the port was listed, but every attempt to configure it failed with "Invalid argument", at every baud rate. Cause not known yet.
+- On the Mac mini (macOS 26.3) the port was listed, but every attempt to configure it failed with "Invalid argument", at every baud rate. Plugging the arm into another USB port fixed it; the cause is not known.
 - The pump is probably not wired up (Georges, 13 December), so the accepted pump commands say nothing about the pump itself.
 - With the servos unpowered, all angles read 0, so the reported position means nothing.
 - `arduino-cli` hung while reading `~/Documents/Arduino`. Setting `ARDUINO_DIRECTORIES_USER` to another folder avoided it.
@@ -41,6 +41,19 @@ The arm ended about 26 mm from where it started. `G204` adds its offset to the *
 
 ## Absolute moves (`G0`)
 Repeated `G0` moves to the same target landed within about 1.5 mm of each other, with a steady offset of 1 to 1.5 cm from the target. These are also the servos' own readings, and the individual values are not recorded here. Because the offset is steady, it could probably be corrected in software once it has been measured with a ruler.
+
+Run from the Mac mini with servo power on and no load:
+
+| Commanded X, Y, Z (mm) | Measured X, Y, Z (mm) |
+|---|---|
+| (0, 150, 150), start-up | -9.0, 143.3, 144.7 |
+| (0, 150, 170) | -11.7, 143.0, 164.3 |
+| (0, 150, 150) | -10.4, 138.0, 143.9 |
+
+Home was 5.6 mm away from the first reading when the arm returned to it, mostly in Y.
+
+## ESP32
+ESP32-D0WD-V3, revision 3.1, 4 MB flash. The bridge firmware is installed and starts; without Wi-Fi details it reports opening its own `uArm` network. The page has not been opened from the ESP32 yet. Reading the flash at 460800 baud failed with corrupt data; uploading with the Arduino default settings worked.
 
 ## Not tested yet
 Suction, the valve, lifting a load, and accuracy against a ruler.

@@ -1,6 +1,6 @@
 # ESP32 Wi-Fi bridge
 
-The ESP32 (AZ-Delivery DevKit, ESP32-WROOM-32, CP2102) serves a web page and passes commands to the arm's own controller. It compiles, but has not been tested with the arm yet.
+The ESP32 (AZ-Delivery DevKit, ESP32-WROOM-32, CP2102) serves a web page and passes commands to the arm's own controller. It runs on the ESP32, but has not been connected to the arm yet.
 
 ## Wiring
 Disconnect all power first.
