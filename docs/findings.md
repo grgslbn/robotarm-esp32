@@ -5,7 +5,7 @@
 - It originally ran an unidentified 11.6 KB sketch that ignored the uArm commands. The remains of a stock "Metal 2.2.1" install were still in flash behind it.
 - It now runs uArm Metal firmware 2.2.1, built from [UArmForArduino](https://github.com/uArm-Developer/UArmForArduino) commit `c704efc`, example `Metal`, with the `arduino:avr` core 1.8.8. The board reports hardware version 2.1.
 - Flashing left the calibration EEPROM alone. All three calibration flags were set.
-- It is uFactory's own round board, not an Uno with a shield. An empty four-hole socket marked `BT` (Bluetooth) sits behind the `5V ONLY` power jack. In photos, the second hole from the left is marked `TX` and the rightmost `GND`; the other two labels are not readable. Still to check: which side `TX` refers to, and whether the signals are 3.3 V or 5 V.
+- It is uFactory's own round board, not an Uno with a shield. An empty four-hole socket marked `BT` (Bluetooth) sits behind the `5V ONLY` power jack. Seen from the jack, its labels read `TX`, `RX`, `GND`, `5V` from left to right. Still to check: whether `TX` is the board's output or the place for a module's output, and the signal voltage (5 V is likely).
 
 ## Serial protocol
 115200 baud, 8N1. Send `#<id> <command>\n`; the reply is `$<id> OK <values>\r\n` or `$<id> E<code>`. The board prints `@1` when it has started.
