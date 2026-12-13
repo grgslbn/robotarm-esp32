@@ -18,10 +18,9 @@ button{font:inherit;padding:.8rem;margin:.3rem 0;width:100%}
 <label>Height (Z) <span id="vz"></span><input id="z" type="range" min="80" max="180" value="150"></label>
 <button id="stop">Stop</button>
 <button id="home">Go to home position</button>
-<button id="pump">Pump on</button>
 <p id="msg" role="status">Move a slider; the arm moves when you let go.</p>
 <script>
-const $=id=>document.getElementById(id);let pump=false;
+const $=id=>document.getElementById(id);
 const show=()=>['x','y','z'].forEach(a=>$('v'+a).textContent=$(a).value+' mm');
 async function send(path,data){
   $('msg').textContent='Sending...';
@@ -34,6 +33,5 @@ const move=()=>send('/move',{x:$('x').value,y:$('y').value,z:$('z').value});
 ['x','y','z'].forEach(a=>{$(a).oninput=show;$(a).onchange=move});
 $('stop').onclick=()=>send('/stop');
 $('home').onclick=()=>{$('x').value=0;$('y').value=150;$('z').value=150;show();move()};
-$('pump').onclick=async()=>{if(await send('/pump',{on:pump?0:1})){pump=!pump;$('pump').textContent=pump?'Pump off':'Pump on'}};
 show();
 </script></body></html>)HTML";

@@ -85,16 +85,6 @@ void handleMove() {
   run(command, "Move accepted.");
 }
 
-void handlePump() {
-  if (!allowed()) return;
-  int on;
-  if (!readArg("on", 0, 1, on)) {
-    server.send(400, "text/plain", "Use on=0 or on=1.");
-    return;
-  }
-  run(on ? "M231 V1" : "M231 V0", on ? "Pump switched on." : "Pump switched off.");
-}
-
 void handleStop() {
   if (allowed()) run("G203", "Stop accepted.");
 }
@@ -126,7 +116,6 @@ void setup() {
   server.collectHeaders(headers, 1);
   server.on("/", HTTP_GET, [] { server.send_P(200, "text/html", PAGE); });
   server.on("/move", HTTP_POST, handleMove);
-  server.on("/pump", HTTP_POST, handlePump);
   server.on("/stop", HTTP_POST, handleStop);
   server.begin();
 }

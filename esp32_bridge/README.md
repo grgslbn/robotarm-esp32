@@ -8,11 +8,17 @@ Disconnect all power first.
 | ESP32 pin | Arm controller | Note |
 |---|---|---|
 | GND | GND | required |
-| 16 (receives) | TX, pin 1 | 5 V signal: **must** go through a level shifter or divider |
-| 17 (sends) | RX, pin 0 | through the same level shifter if you have one |
+| 16 (receives) | TX, pin 1 | 5 V signal: **must** go through the divider below, or a level shifter |
+| 17 (sends) | RX, pin 0 | check the voltage on RX first, see below |
 
-- Use a two-channel 3.3 V / 5 V level shifter if possible. The board's USB chip may hold RX near 5 V, so the shifter protects pin 17 as well.
-- A divider for pin 16: 1 kΩ from arm TX to pin 16, and 2 kΩ from pin 16 to GND. This does not protect pin 17.
+Divider for pin 16: 1 kΩ from arm TX to pin 16, and 2 kΩ from pin 16 to GND. Two 1 kΩ resistors in series make the 2 kΩ. This turns 5 V into 3.3 V.
+
+Pin 17: the arm's USB chip may hold RX near 5 V, which is too high for the ESP32. With the arm powered, its USB cable unplugged and the ESP32 not connected, measure from RX (pin 0) to GND:
+- About 3.4 V or less: connect pin 17 to RX directly.
+- Higher: put a small diode (1N4148 or Schottky) between them, with the striped end towards pin 17. The ESP32 can then pull RX low but never sees the 5 V.
+
+A two-channel 3.3 V / 5 V level shifter replaces both the divider and the diode.
+
 - Power the ESP32 from its own USB cable, not from the arm.
 - Unplug the arm's USB cable while the ESP32 is connected: both use the same two pins.
 
