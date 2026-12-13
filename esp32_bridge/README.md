@@ -11,6 +11,8 @@ Disconnect all power first.
 | 16 (receives) | TX, pin 1 | 5 V signal: **must** go through the divider below, or a level shifter |
 | 17 (sends) | RX, pin 0 | check the voltage on RX first, see below |
 
+The empty `BT` socket behind the power jack is the likely place for all three wires. Its exact pins and voltage are not confirmed yet, so do not connect anything to it until [the findings](../docs/findings.md) say so.
+
 Divider for pin 16: 1 kΩ from arm TX to pin 16, and 2 kΩ from pin 16 to GND. Two 1 kΩ resistors in series make the 2 kΩ. This turns 5 V into 3.3 V.
 
 Pin 17: the arm's USB chip may hold RX near 5 V, which is too high for the ESP32. With the arm powered, its USB cable unplugged and the ESP32 not connected, measure from RX (pin 0) to GND:
